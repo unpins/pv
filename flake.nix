@@ -36,10 +36,6 @@
       # author line rather than the version number (survives nixpkgs pv bumps).
       smoke = [ "--version" ];
       smokePattern = "Andrew Wood";
-      # Windows via cosmocc (POSIX layer: termios, SIGWINCH, poll). ELF→pv.exe
-      # via the cosmo apelink hook. doCheck=false: the cosmo cross keeps tests on
-      # (APEs run on the build host) but we don't run them here.
-      windowsBuild = pkgs:
-        (lib.cosmoStaticCross pkgs).pv.overrideAttrs (_: { doCheck = false; });
+      windowsBuild = import ./cosmo.nix { inherit lib; };
     };
 }
