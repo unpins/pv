@@ -2,6 +2,17 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- On Linux and macOS, pv looks for translations under `/usr/share/locale`, as
+  upstream does, instead of a build-machine path that exists on no user's
+  system.
+
+### Changed
+
+- pv's test suite now runs on every native build, so a regression fails the
+  build instead of shipping.
+
 ## [1.10.5-2] - 2026-09-26
 
 ### Fixed

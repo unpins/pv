@@ -9,9 +9,8 @@
   inputs.unpins-lib.url = "github:unpins/nix-lib";
 
   # pv (pipe viewer) — show progress of data through a pipe. Single binary,
-  # no aliases. Native from pkgsStatic.pv. Windows TBD: pv is heavily POSIX
-  # (terminal ioctls, SIGWINCH, splice), so it likely needs cosmo if at all;
-  # start with Linux + macOS and assess Windows separately.
+  # no aliases. Native from pkgsStatic.pv; Windows through Cosmopolitan
+  # (cosmo.nix), since pv needs termios, SIGWINCH and poll.
   outputs = { self, unpins-lib }:
     let lib = unpins-lib.lib;
     in
