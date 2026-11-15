@@ -36,6 +36,13 @@
       # author line rather than the version number (survives nixpkgs pv bumps).
       smoke = [ "--version" ];
       smokePattern = "Andrew Wood";
+      # The --remote tests pass control files through /run/user/<uid> or
+      # $HOME/.pv; the build sandbox has neither, so HOME points somewhere
+      # writable.
+      build = pkgs: pkgs.pkgsStatic.pv.overrideAttrs {
+        doCheck = pkgs.stdenv.buildPlatform.canExecute pkgs.stdenv.hostPlatform;
+        preCheck = ''export HOME="$TMPDIR"'';
+      };
       windowsBuild = import ./cosmo.nix { inherit lib; };
     };
 }
