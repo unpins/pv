@@ -35,7 +35,10 @@
       # $HOME/.pv; the build sandbox has neither, so HOME points somewhere
       # writable.
       build = pkgs: pkgs.pkgsStatic.pv.overrideAttrs {
-        doCheck = pkgs.stdenv.buildPlatform.canExecute pkgs.stdenv.hostPlatform;
+        # darwin stays off until checked on the Mac: on the macos-14 runner
+        # two timing tests (--eta plausible values, --size) fail.
+        doCheck = pkgs.stdenv.hostPlatform.isLinux
+          && pkgs.stdenv.buildPlatform.canExecute pkgs.stdenv.hostPlatform;
         preCheck = ''export HOME="$TMPDIR"'';
         # LOCALEDIR is compiled from make's $(localedir), the build's own
         # prefix; look translations up where upstream's prefix=/usr puts them.

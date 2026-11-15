@@ -10,7 +10,7 @@
 
 ### Changed
 
-- pv's test suite now runs on every native build, so a regression fails the
+- pv's test suite now runs on every native Linux build, so a regression fails the
   build instead of shipping.
 
 ## [1.10.5-2] - 2026-09-26
