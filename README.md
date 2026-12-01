@@ -48,6 +48,5 @@ The [Releases](https://github.com/unpins/pv/releases) page has standalone binari
 ## Build notes
 
 - **Platforms:** Linux (x86_64, i686, ppc64le, riscv64, aarch64, armv7l), macOS (x86_64, aarch64), Windows (x86_64).
-- **Windows:** built via [Cosmopolitan](https://github.com/jart/cosmopolitan), not mingw — pv leans on the POSIX terminal/signal layer (termios, `SIGWINCH`, `poll`) that cosmo provides.
 - **Man pages:** embedded; read with `unpin man pv`.
 - **Tests:** pv's test suite runs on native Linux builds (0 failures under static-musl) and is skipped on cross targets the build host can't execute.
